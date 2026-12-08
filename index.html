@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dream League Analyzer</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><style>
+:root{--bg:#E8EDF2;--tx:#2D3748;--mu:#718096;--ac:#4A7CF7;--g:#38B2AC;--r:#F56565;--am:#ED8936;--raised:6px 6px 14px #C5CDD8,-6px -6px 14px #FFFFFF;--raised-h:8px 8px 18px #C5CDD8,-8px -8px 18px #FFFFFF;--inset:inset 4px 4px 10px #C5CDD8,inset -4px -4px 10px #FFFFFF;--flat:3px 3px 8px #C5CDD8,-3px -3px 8px #FFFFFF}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1060px;padding:28px 20px 60px;background:var(--bg);color:var(--tx);font:400 15px/1.55 Sora,system-ui,sans-serif}
+h1{font-size:26px;font-weight:600;margin:0}h2{display:flex;align-items:center;gap:12px;font:500 10.5px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--mu);margin:0 0 14px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#C5CDD8,transparent)}.mu{color:var(--mu)}p{margin:8px 0}code{font:12.5px 'JetBrains Mono',monospace}
+.hd{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.btn{font:500 14px Sora,sans-serif;color:var(--ac);background:var(--bg);border:0;border-radius:14px;padding:13px 28px;box-shadow:var(--raised);cursor:pointer;transition:box-shadow .2s,transform .2s;position:relative}
+.btn:hover{box-shadow:var(--raised-h);transform:translateY(-1px)}.btn:active,.btn.active{box-shadow:var(--inset);transform:none}
+.btn.sm{padding:9px 20px;border-radius:10px;font-size:13px}.btn.lg{padding:17px 36px;border-radius:18px;font-size:16px}.btn.pill{border-radius:999px}
+.btn.ico{width:46px;height:46px;padding:0}.btn.ico.pill{border-radius:50%}
+.btn.fill{background:linear-gradient(145deg,#5B8AF8,#3A6CE8);color:#fff;box-shadow:6px 6px 14px rgba(58,108,232,.35),-4px -4px 12px #fff}
+.btn.fill:hover{box-shadow:8px 8px 18px rgba(58,108,232,.42),-5px -5px 14px #fff}.btn.fill:active{box-shadow:inset 3px 3px 8px rgba(30,70,180,.5)}
+.btn.ghost{box-shadow:none}.btn.ghost:hover{box-shadow:var(--flat)}.btn.inset{box-shadow:var(--inset)}
+.btn.ok{color:var(--g)}.btn.bad{color:var(--r)}.btn.warn{color:var(--am)}.btn:disabled{opacity:.6;pointer-events:none}
+.btn.loading{box-shadow:var(--inset);color:transparent;pointer-events:none}
+.btn.loading::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border:2px solid #C5CDD8;border-top-color:var(--ac);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.grp{display:inline-flex;flex-wrap:wrap;gap:8px;padding:8px;border-radius:18px;box-shadow:var(--inset);margin:6px 0 18px}
+.grp .btn{box-shadow:var(--flat);color:var(--mu)}.grp .btn:hover{box-shadow:var(--flat)}.grp .btn.active{box-shadow:var(--inset);color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}
+.cd{background:var(--bg);border-radius:20px;box-shadow:var(--raised);padding:22px;margin-bottom:18px;animation:fadeUp .6s both}
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}.g>.cd{margin:0}
+.k{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));margin-bottom:18px;animation:fadeUp .6s both}
+.kp{border-radius:16px;box-shadow:var(--flat);padding:12px 16px}.kp small{display:block;color:var(--mu);font:500 10.5px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em}.kp b{font-size:22px;font-weight:600}
+.br{display:grid;grid-template-columns:110px 1fr 84px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.tr{border-radius:6px;height:10px;box-shadow:var(--inset);overflow:hidden}.tr i{display:block;height:100%;border-radius:6px}.br em{font-style:normal;text-align:right;color:var(--mu)}
+.in{border-left:3px solid var(--r);padding:9px 14px;margin:10px 0;border-radius:0 12px 12px 0;box-shadow:var(--flat)}.in.s{border-color:var(--g)}.in b{display:block;font-size:14px;font-weight:600}.in span{font-size:13px;color:var(--mu)}
+.ch{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;color:#fff;font-size:12px;font-weight:600;margin:3px;font-style:normal;box-shadow:var(--flat)}
+.W{color:var(--g)}.L{color:var(--r)}.D{color:var(--mu)}.ch.W{background:var(--g)}.ch.L{background:var(--r)}.ch.D{background:var(--mu)}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 8px;border-bottom:1px solid #d5dce6;text-align:left}th{color:var(--mu);font-weight:500}
+details{border-bottom:1px solid #d5dce6;padding:9px 0}summary{cursor:pointer}.ev{padding:6px 0 2px 18px;font-size:13px}.ev .g2{color:var(--g)}.ev .r2{color:var(--r)}
+ul,ol{margin:6px 0;padding-left:20px}li{margin:6px 0}svg{width:100%;height:auto;display:block}
+#tid{font:inherit;color:var(--tx);background:var(--bg);border:0;border-radius:12px;box-shadow:var(--inset);padding:9px 14px;outline:0;width:190px}
+pre{overflow:auto;max-height:340px;font:12px/1.55 'JetBrains Mono',monospace;box-shadow:var(--inset);border-radius:14px;padding:16px;margin:0}
+</style></head><body>
+<div class="hd"><div><h1>Dream League Analyzer</h1><div class="mu" id="rng">Your Dream League stats, made simple</div></div>
+<div class="row" style="margin:0"><button class="btn" id="fg" hidden title="Include games that were forfeited or ended early without full goal details" onclick="FG=!FG;render()">Count forfeits</button><button class="btn fill" onclick="$('#f').click()">Load my matches</button><input id="f" type="file" accept=".json" hidden></div></div>
+<div class="grp" id="tabs"></div><div id="out"></div>
+<script type="text/plain" id="py">
+import requests, json, csv, time
+
+URL = "https://st.cf.api.ftpub.net/StatsTracker_Frontline"
+TID = "m4521h31"
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Content-Type": "application/json",
+    "Origin": "https://tracker.ftgames.com",
+    "Referer": "https://tracker.ftgames.com/",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "cross-site",
+}
+
+def post(body):
+    r = requests.post(URL, json=body, headers=HEADERS, timeout=30)
+    if r.status_code != 200:
+        print("HTTP", r.status_code, r.text[:200])
+        return None
+    return r.json()
+
+def find(obj, key):
+    """find first value for key anywhere in the response"""
+    if isinstance(obj, dict):
+        if key in obj:
+            return obj[key]
+        for v in obj.values():
+            f = find(v, key)
+            if f is not None:
+                return f
+    elif isinstance(obj, list):
+        for v in obj:
+            f = find(v, key)
+            if f is not None:
+                return f
+    return None
+
+sig = lambda m: json.dumps(m, sort_keys=True)
+
+# page 1
+d1 = post({"analytics": {"idx": None},
+           "queryData": {"hideOpponentName": TID, "TId": TID},
+           "queryType": "AWSGetUserData"})
+ITS = d1["ITs"]
+matches = list(d1["Matches"]["results"])
+lek = d1["Matches"].get("LEK")
+seen = {sig(m) for m in matches}
+print("page 1:", len(matches), "of", d1["Pla"], "LEK:", lek)
+
+# next pages
+page = 1
+while lek:
+    page += 1
+    d = post({"analytics": {"origin": 0},
+              "queryData": {"ITs": ITS, "LIM": 10, "MTm": str(lek), "TId": TID},
+              "queryType": "AWSGetMatchHistory"})
+    if not d:
+        break
+    if page == 2:
+        with open("page2_debug.json", "w") as f:
+            json.dump(d, f, indent=2, ensure_ascii=False)
+    res = find(d, "results") or []
+    new = [m for m in res if sig(m) not in seen]
+    if not new:
+        print("no new matches, stopping")
+        break
+    for m in new:
+        seen.add(sig(m))
+    matches += new
+    lek = find(d, "LEK")
+    print(f"page {page}: total {len(matches)}  next LEK: {lek}")
+    time.sleep(0.5)
+
+with open("dll_matches.json", "w") as f:
+    json.dump(matches, f, indent=2, ensure_ascii=False)
+
+cols = ["TNL", "TNS", "UserPossession", "OpponentPossession", "UserShots",
+        "OpponentShots", "UserShotsOnTarget", "UserCorners", "TTL"]
+with open("dll_matches.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(cols + ["user_goals", "opp_goals"])
+    for m in matches:
+        w.writerow([m.get(c) for c in cols] + [len(m.get("UGo", [])), len(m.get("OGo", []))])
+print("saved", len(matches), "matches")
+</script>
+<script>
+const $=s=>document.querySelector(s),pc=v=>Math.round(v*100)+'%',f1=v=>v.toFixed(1),fr=c=>`${c.w}W ${c.d}D ${c.l}L`;
+let M=[],tab='ov',win='20',FG=false;
+const sum=(a,k)=>a.reduce((s,r)=>s+r[k],0),av=(a,k)=>a.length?sum(a,k)/a.length:0,dv=(x,y)=>y?x/y:0;
+function rec(a){let w=0,d=0,gf=0,ga=0;a.forEach(r=>{if(r.res=='W')w++;else if(r.res=='D')d++;gf+=r.us;ga+=r.them});const n=a.length;return{n,w,d,l:n-w-d,wr:n?w/n:0,gf,ga}}
+function norm(x){const hom=!!x.Hom,us=hom?x.HSc:x.ASc,them=hom?x.ASc:x.HSc,tot=x.UserPossession+x.OpponentPossession,c=s=>(s||'').replace(/\u00a0/g,' ');
+const ug=(x.UGo||[]).filter(g=>g.scorer).map(g=>({n:c(g.scorer),t:g.Ti,a:c(g.assister)})),og=(x.OGo||[]).filter(g=>g.scorer).map(g=>({n:c(g.scorer),t:g.Ti}));
+return{t:+x.MTm*1000,us,them,res:us>them?'W':us<them?'L':'D',hom,poss:tot?x.UserPossession/tot:.5,sh:x.UserShots||0,sot:x.UserShotsOnTarget||0,osh:x.OpponentShots||0,osot:x.OpponentShotsOnTarget||0,fo:x.UserFouls||0,ured:x.UserRedCards||0,ored:x.OpponentRedCards||0,div:x.MDI,opp:c(x.TNL),motm:c(x.MOTM),ug,og,ok:ug.length==us&&og.length==them}}
+function sess(){let si=0,ls=0,id=0;M.forEach((r,i)=>{if(!i||r.t-M[i-1].t>18e5){si=0;ls=0;id++}else{si++;ls=M[i-1].res=='L'?ls+1:0}r.si=si;r.ls=ls;r.sid=id;r.pv=si?M[i-1].res:''})}
+const first=r=>{const a=Math.min(999,...r.ug.map(g=>g.t)),b=Math.min(999,...r.og.map(g=>g.t));return a==b?'':a<b?'us':'them'};
+const S=[
+{k:'Possession under 40%',f:r=>r.poss<.4,tip:'You are being pressed. Pass quicker out of defence and avoid long balls that give possession straight back.'},
+{k:'Possession 40-45%',f:r=>r.poss>=.4&&r.poss<.45,tip:'Slightly behind on the ball. Hold it longer in midfield before going forward.'},
+{k:'Possession 55% or more',f:r=>r.poss>=.55},{k:'Playing at home',f:r=>r.hom},{k:'Playing away',f:r=>!r.hom},
+{k:'Conceding the first goal',ok:1,f:r=>first(r)=='them',tip:'Falling behind costs you. Play safer early and avoid risky passes near your box.'},
+{k:'Scoring the first goal',ok:1,f:r=>first(r)=='us'},
+{k:'Conceding in the first 15 minutes',ok:1,f:r=>r.og.some(g=>g.t<=15),tip:'Slow starts. Stay compact early.'},
+{k:'Conceding after minute 75',ok:1,f:r=>r.og.some(g=>g.t>=76),tip:'Late concentration drops. Keep the ball and slow the game when ahead.'},
+{k:'Opponent gets 5+ shots on target',f:r=>r.osot>=5,tip:'Your defence leaks chances. Review your line and who you switch to.'},
+{k:'You get 2 or fewer shots on target',f:r=>r.sot<=2,tip:'Not enough quality chances. Wait for better shots.'},
+{k:'You get 5+ shots on target',f:r=>r.sot>=5},
+{k:'Playing right after a loss',f:r=>r.pv=='L',tip:'Possible tilt. Take a short break after a loss.'},
+{k:'After 2+ losses in a row',f:r=>r.ls>=2,tip:'Losing streaks snowball. Stop or change tactics after two.'},
+{k:'Playing right after a win',f:r=>r.pv=='W'},{k:'Games 1-3 of a session',f:r=>r.si<3},{k:'Game 11+ of a session',f:r=>r.si>=10,tip:'Results drop in long sessions.'},
+{k:'You get a red card',f:r=>r.ured>0,tip:'Avoid late tackles.'},{k:'You commit 3+ fouls',f:r=>r.fo>=3,tip:'Jockey instead of tackling.'}];
+const MT=[['Win rate',a=>rec(a).wr,pc,1],['Goals for / game',a=>av(a,'us'),f1,1],['Goals against / game',a=>av(a,'them'),f1,-1],['Possession',a=>av(a,'poss'),pc,1],['Shots / game',a=>av(a,'sh'),f1,1],['Shots on target %',a=>dv(sum(a,'sot'),sum(a,'sh')),pc,1],['Goals per shot',a=>dv(sum(a,'us'),sum(a,'sh')),pc,1],['Opp. shots on target / game',a=>av(a,'osot'),f1,-1],['Opponent goals per shot',a=>dv(sum(a,'them'),sum(a,'osh')),pc,-1],['Fouls / game',a=>av(a,'fo'),f1,-1]];
+const bar=(l,v,t,c)=>`<div class="br"><span>${l}</span><div class="tr"><i style="width:${Math.max(1,Math.min(100,v*100))}%;background:${c||(v>=.5?'var(--g)':'var(--r)')}"></i></div><em>${t}</em></div>`;
+const wrb=(l,a)=>{const c=rec(a);return bar(l,c.wr,c.n?`${pc(c.wr)} (${c.n})`:'-')};
+const cd=(t,h)=>`<section class="cd"><h2>${t}</h2>${h}</section>`,kp=(a,b)=>`<div class="kp"><small>${a}</small><b>${b}</b></div>`;
+function ins(D,minN){const base=Math.min(.95,Math.max(.05,rec(D).wr)),divs=[...new Set(D.map(r=>r.div))];
+const L=S.concat(divs.map(d=>({k:'Division '+d,f:r=>r.div==d}))).map(s=>{const p=D.filter(r=>(!s.ok||r.ok)&&s.f(r));if(p.length<minN)return null;const c=rec(p);return{...s,c,z:(c.wr-base)/Math.sqrt(base*(1-base)/p.length)}}).filter(Boolean);
+const card=i=>`<div class="in ${i.z>0?'s':''}"><b>${i.k}: ${pc(i.c.wr)} win rate (${fr(i.c)}, ${i.c.n} games)</b><span>vs ${pc(rec(D).wr)} on average${i.z<0&&i.tip?'. '+i.tip:''}</span></div>`;
+const w=L.filter(i=>i.z<=-1).sort((a,b)=>a.z-b.z).slice(0,5),s=L.filter(i=>i.z>=1).sort((a,b)=>b.z-a.z).slice(0,5);
+return cd('Weaknesses',w.map(card).join('')||'<span class="mu">Nothing clearly below average yet.</span>')+cd('Strengths',s.map(card).join('')||'<span class="mu">Nothing clearly above average yet.</span>')}
+function timing(a){const B=[[0,15],[16,30],[31,45],[46,60],[61,75],[76,120]],o=a.filter(r=>r.ok),t=B.map(([x,y])=>[`${x}-${y>90?'90+':y}`,o.reduce((s,r)=>s+r.ug.filter(g=>g.t>=x&&g.t<=y).length,0),o.reduce((s,r)=>s+r.og.filter(g=>g.t>=x&&g.t<=y).length,0)]),m=Math.max(1,...t.map(x=>Math.max(x[1],x[2])));
+return t.map(x=>bar(x[0]+' min',x[1]/m,x[1]+' for','var(--g)')+bar('',x[2]/m,x[2]+' against','var(--r)')).join('')}
+function players(a){const cnt=f=>{const m={};a.forEach(r=>r.ug.forEach(g=>{const k=f(g);if(k)m[k]=(m[k]||0)+1}));return Object.entries(m).sort((x,y)=>y[1]-x[1])},mo={};a.forEach(r=>{if(r.motm)mo[r.motm]=(mo[r.motm]||0)+1});
+const t=(e,k)=>e.slice(0,k).map(x=>`${x[0]} ${x[1]}`).join(', ')||'none';
+return `<p><b>Goals:</b> ${t(cnt(g=>g.n),5)}</p><p><b>Assists:</b> ${t(cnt(g=>g.a),5)}</p><p><b>Best pairs:</b> ${t(cnt(g=>g.a&&g.a+' to '+g.n),4)}</p><p><b>Man of the match:</b> ${t(Object.entries(mo).sort((x,y)=>y[1]-x[1]),4)}</p>`}
+function spark(D,k){const a=D.slice(-100),W=600,H=110,p=a.map((_,i)=>{const s=a.slice(Math.max(0,i-9),i+1);return s.filter(r=>r.res=='W').length/s.length}),x=i=>i*W/Math.max(1,p.length-1),y=v=>H-6-v*(H-12),st=Math.max(0,a.length-k);
+return `<svg viewBox="0 0 ${W} ${H}"><rect x="${x(st)}" y="0" width="${W-x(st)}" height="${H}" fill="var(--ac)" opacity=".12"/><line x1="0" x2="${W}" y1="${y(.5)}" y2="${y(.5)}" stroke="var(--mu)" stroke-dasharray="4"/><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${p.map((v,i)=>x(i)+','+y(v)).join(' ')}"/></svg><small class="mu">Your win rate across each stretch of 10 games, over your last ${a.length}. The shaded part is the window you picked. The dashed line is 50%.</small>`}
+const ev=r=>{if(!r.ok)return '<span class="mu">No goal details for this game (probably a forfeit or early finish).</span>';const e=[...r.ug.map(g=>({t:g.t,c:'g2',s:`+ ${g.n}${g.a?' (assist '+g.a+')':''}`})),...r.og.map(g=>({t:g.t,c:'r2',s:'- '+g.n}))].sort((a,b)=>a.t-b.t);return e.map(x=>`<div class="${x.c}">${x.t}' ${x.s}</div>`).join('')+(r.motm?`<div class="mu">Man of the match: ${r.motm}</div>`:'')};
+function recent(D){const l=D[D.length-1];return win=='day'?D.filter(r=>new Date(r.t).toDateString()==new Date(l.t).toDateString()):win=='ses'?D.filter(r=>r.sid==l.sid):D.slice(-win)}
+const PY=()=>$('#py').textContent.replace(/m4521h31/,(($('#tid')||{value:''}).value||'').trim()||'m4521h31');
+function dlpy(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([PY()],{type:'text/plain'}));a.download='dll_scarper.py';a.click()}
+function cppy(b){navigator.clipboard.writeText(PY()).then(()=>{b.textContent='Copied'})}
+function getdata(){return cd('What this does',`<p>It looks through your Dream League matches and shows where you win, where you struggle, and how your latest games compare with your usual form.</p><p class="mu">Your file is only read on your own device. Nothing is uploaded.</p>`)+cd('Getting your match file',`<ol><li>Install Python if you do not have it, then run <code>pip install requests</code> once.</li><li>Enter your tracker ID below and download the helper script.</li><li>Run it with <code>python3 dll_scarper.py</code>. It saves a file called <b>dll_matches.json</b>.</li><li>Press <b>Load my matches</b> at the top and choose that file.</li></ol><p>Tracker ID <input id="tid" value="m4521h31"></p><div class="row"><button class="btn fill" onclick="dlpy()">Download helper script</button><button class="btn" onclick="cppy(this)">Copy script</button></div><p class="mu">The tracker only keeps about a year of matches, so older games will not appear.</p>`)+cd('How to read it',`<ul><li><b>Weaknesses and strengths</b> compare your win rate in a situation (say, when the opponent has most of the ball) with your normal win rate. Situations with only a few games are left out.</li><li><b>Forfeits</b> are games that ended early or were awarded, where the goals do not add up to the final score. They are hidden by default because they were not really played. Press <b>Count forfeits</b> to include them.</li><li><b>Recent form</b> compares your latest games with everything before them, so you can see what has changed.</li><li>Patterns are clues, not proof. More possession and more wins usually go together, but one does not necessarily cause the other.</li></ul>`)+cd('The helper script',`<details><summary>Show the script</summary><pre>${PY().replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre></details>`)}
+function stag(){document.querySelectorAll('#out .cd,#out .k').forEach((e,i)=>e.style.animationDelay=Math.min(i,9)*100+'ms')}
+const LAND=cd('Welcome',`<p>Load your match file to see where you win, where you lose, and how your recent games compare.</p><div class="row"><button class="btn fill lg" onclick="$('#f').click()">Load my matches</button><button class="btn ghost" onclick="tab='dl';render()">Where do I get the file?</button></div><p class="mu">Everything stays on your device.</p>`);
+function render(){render0();stag()}
+function render0(){
+$('#fg').hidden=!M.length;$('#fg').className='btn sm'+(FG?' active':'');$('#tabs').innerHTML=[['ov','Overview'],['rc','Recent form'],['mt','Match log'],['dl','How it works']].map(([k,l])=>`<button class="btn sm${tab==k?' active':''}" onclick="tab='${k}';render()">${l}</button>`).join('');
+if(tab=='dl'){$('#out').innerHTML=getdata();return}const D=FG?M:M.filter(r=>r.ok),out=$('#out');if(!D.length){out.innerHTML=M.length?cd('Nothing to show','<p>Every match in your file counts as a forfeit, so nothing is showing. Press Count forfeits to include them.</p>'):LAND;return}
+const o=rec(D);$('#rng').textContent=`${new Date(M[0].t).toLocaleDateString()} to ${new Date(M[M.length-1].t).toLocaleDateString()}, ${D.length} matches${FG?'':' (hiding '+(M.length-D.length)+' forfeits)'}`;
+if(tab=='ov'){const P=[['Under 40%',0,.4],['40-45%',.4,.45],['45-50%',.45,.5],['50-55%',.5,.55],['55-60%',.55,.6],['60%+',.6,2]],n=D.length,sh=sum(D,'sh');
+out.innerHTML=`<div class="k">${kp('Matches',n)}${kp('Record',fr(o))}${kp('Win rate',pc(o.wr))}${kp('Goals for / against',o.gf+' / '+o.ga)}${kp('Avg possession',pc(av(D,'poss')))}</div>
+<div class="g">${ins(D,12)}</div><div class="g" style="margin-top:14px">${cd('Win rate by possession',P.map(([l,a,b])=>wrb(l,D.filter(r=>r.poss>=a&&r.poss<b))).join(''))}${cd('Goal timing',timing(D))}
+${cd('Finishing and defence',`<div class="k">${kp('Shots / game',f1(av(D,'sh')))}${kp('On target',pc(dv(sum(D,'sot'),sh)))}${kp('Goals per shot',pc(dv(o.gf,sh)))}${kp('Opp. on target / game',f1(av(D,'osot')))}</div>`)}
+${cd('Sessions and tilt',[['Games 1-3',r=>r.si<3],['Games 4-10',r=>r.si>=3&&r.si<10],['Game 11+',r=>r.si>=10],['After a win',r=>r.pv=='W'],['After a loss',r=>r.pv=='L'],['After 2+ losses',r=>r.ls>=2]].map(([l,f])=>wrb(l,D.filter(f))).join('')+'<small class="mu">A session is a run of games with no break longer than 30 minutes.</small>')}
+${cd('Divisions',[...new Set(D.map(r=>r.div))].sort((a,b)=>a-b).map(d=>wrb('Div '+d,D.filter(r=>r.div==d))).join(''))}${cd('Players',players(D))}</div>`}
+else if(tab=='rc'){const R=recent(D),Rs=new Set(R),P=D.filter(r=>!Rs.has(r)),rr=rec(R),ok=R.filter(r=>r.ok),l=D[D.length-1];let st=1;for(let i=D.length-2;i>=0&&D[i].res==l.res;i--)st++;
+const ch=MT.map(m=>{const a=m[1](R),b=m[1](P);return{m,a,b,s:(a-b)*m[3]/Math.max(Math.abs(b),.05)}}),fm=(c,v)=>c.m[2](v);
+const tk=[`Current streak: ${st} ${l.res=='W'?'win':l.res=='L'?'loss':'draw'}${st>1?(l.res=='L'?'es':'s'):''}. Last ${R.length} games: ${fr(rr)} (${pc(rr.wr)}) against ${pc(rec(P).wr)} before.`];
+ch.filter(c=>c.s>.15).sort((a,b)=>b.s-a.s).slice(0,2).forEach(c=>tk.push(`Better: ${c.m[0]} is ${fm(c,c.a)} recently vs ${fm(c,c.b)} before.`));
+ch.filter(c=>c.s<-.15).sort((a,b)=>a.s-b.s).slice(0,2).forEach(c=>tk.push(`Worse: ${c.m[0]} is ${fm(c,c.a)} recently vs ${fm(c,c.b)} before.`));
+const fu=ok.filter(r=>first(r)=='us'),ft=ok.filter(r=>first(r)=='them');if(fu.length+ft.length)tk.push(`You scored first in ${fu.length} of ${ok.length} games with goal details (${pc(rec(fu).wr)} wins) and conceded first in ${ft.length} (${pc(rec(ft).wr)} wins).`);
+const hi=R.filter(r=>r.poss>=.5),lo=R.filter(r=>r.poss<.5);if(hi.length&&lo.length)tk.push(`With 50%+ possession you win ${pc(rec(hi).wr)} (${hi.length} games), below it ${pc(rec(lo).wr)} (${lo.length} games).`);
+const lt=ok.filter(r=>r.og.some(g=>g.t>=76)).length;if(ok.length)tk.push(`You conceded after minute 75 in ${lt} of ${ok.length} games with goal details.`);
+const row=c=>{const d=c.a-c.b,t=c.m[2](Math.abs(d));return `<tr><td>${c.m[0]}</td><td><b>${fm(c,c.a)}</b></td><td>${fm(c,c.b)}</td>${parseFloat(t)==0?'<td class="mu">same</td>':`<td style="color:var(${d*c.m[3]>0?'--g':'--r'})">${d>0?'+':'-'}${t}</td>`}</tr>`};
+out.innerHTML=`<div class="grp">${[['10','Last 10'],['20','Last 20'],['30','Last 30'],['50','Last 50'],['day','Last day'],['ses','Last session']].map(([k,t])=>`<button class="btn sm${win==k?' active':''}" onclick="win='${k}';render()">${t}</button>`).join('')}</div>
+${cd('Form',R.slice(-40).map(r=>`<i class="ch ${r.res}">${r.res}</i>`).join('')+spark(D,R.length))}
+${cd('What the recent games say',`<ul>${tk.map(t=>`<li>${t}</li>`).join('')}</ul>`)}
+${cd('Recent vs before',`<div class="sc"><table><tr><th>Metric</th><th>Recent</th><th>Before</th><th>Change</th></tr>${ch.map(row).join('')}</table></div>`)}
+<div class="g">${ins(R,5)}</div><div class="g" style="margin-top:14px">${cd('Goal timing, recent',timing(R))}${cd('Players, recent',players(R))}</div>`}
+else out.innerHTML=cd('Last 60 matches (tap one for goals)',D.slice(-60).reverse().map(r=>`<details><summary><b class="${r.res}">${r.res}</b> ${r.us}-${r.them} vs ${r.opp} <span class="mu">${new Date(r.t).toLocaleString([],{dateStyle:'short',timeStyle:'short'})} | possession ${pc(r.poss)} | on target ${r.sot}/${r.sh} | opponent ${r.osot}/${r.osh}</span></summary><div class="ev">${ev(r)}</div></details>`).join(''))}
+function load(txt){let j=JSON.parse(txt);if(!Array.isArray(j))j=(j.Matches&&j.Matches.results)||[];M=j.map(norm).sort((a,b)=>a.t-b.t);sess();render();try{localStorage.setItem('dll',txt)}catch(e){}}
+$('#f').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{try{load(t)}catch(x){$('#out').innerHTML='<div class="cd">That does not look like a match file. Use the dll_matches.json from the helper script.</div>'}})};
+try{const s=localStorage.getItem('dll');if(s)load(s)}catch(e){}
+if(!M.length)$('#out').innerHTML=LAND;
+</script></body></html>
