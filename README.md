@@ -1,34 +1,87 @@
-# Dream League Analyzer
+<div align="center">
 
-Load your Dream League match history and see where you win, where you struggle, and how your recent games compare with your usual form.
+![Dream League Analyzer](https://capsule-render.vercel.app/api?type=transparent&height=100&color=gradient&text=dream%20league%20analyzer&animation=fadeIn&textBg=false)
 
-## Use it
+[![Live Site](https://img.shields.io/badge/Open-Live%20Site-4A7CF7?style=for-the-badge&logo=github&logoColor=white)](https://shiiiivanshsingh.github.io/Dream-Legaue-Analyzer/)
 
-1. Open `index.html` in a browser, or host it (see below).
-2. Get your match file (see the How it works tab in the app, or the steps below).
-3. Press **Load my matches** and choose `dll_matches.json`.
+</div>
 
-Your file is only read in your own browser. Nothing is uploaded.
+Dream League's tracker shows you a long list of matches and that's it. It never tells you *why* you keep losing:
 
-## Getting your match file
+<br>
 
-1. Install Python 3, then run `pip install requests` once.
-2. Open `scraper/dll_scarper.py` and change `TID` to your tracker ID (the code after `?id=` in your tracker link).
-3. Run `python3 scraper/dll_scarper.py`. It saves `dll_matches.json` in the folder you ran it from.
+- The **win %** on the tracker quietly ignores draws, so the number looks better than your real record.
+- **Forfeits** and early endings get mixed in with real games, which throws off every other stat.
+- There's no way to tell if you're actually improving or just having a good week.
 
-The tracker only keeps about a year of matches.
+> This site loads your match history, counts it properly, and shows where you win, where you struggle, and how your recent games compare with your usual form. Everything runs in your browser and nothing gets uploaded.
 
-## Host it on GitHub Pages
+## How to actually use it???
 
-1. Create a repo and upload `index.html` (the other files are optional).
-2. Settings, then Pages, choose the main branch, save.
-3. Your site appears at `https://YOUR-NAME.github.io/REPO-NAME`.
+Live site: **https://shiiiivanshsingh.github.io/Dream-Legaue-Analyzer/**
 
-Do not upload `dll_matches.json`. The included `.gitignore` keeps it out of git.
+The site needs a match file first, and getting it needs **Python 3**.
 
-## What is in this folder
+[![Download Python](https://img.shields.io/badge/Download-Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
 
-- `index.html`: the whole app in one file, with the helper script built in.
-- `scraper/dll_scarper.py`: downloads your matches from the tracker.
-- `extras/inspect_data.py`: prints the fields in your match file.
-- `extras/terminal_summary.py`: a plain-text summary of your stats, if you prefer the terminal.
+Verify the installation:
+
+```bash
+python3 --version
+```
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ShiiiivanshSingh/Dream-Legaue-Analyzer.git
+cd Dream-Legaue-Analyzer
+pip install requests
+```
+
+or alternatively click here,
+
+[![Clone Repo](https://img.shields.io/badge/Clone-Repo-blue?style=for-the-badge&logo=github)](https://github.com/ShiiiivanshSingh/Dream-Legaue-Analyzer/archive/refs/heads/main.zip)
+
+### 2. Get your match file
+
+Open `scraper/dll_scarper.py` and change `TID` to your own tracker ID (the code after `?id=` in your tracker link). Then run:
+
+```bash
+python3 scraper/dll_scarper.py
+```
+
+It saves a file called `dll_matches.json` in the folder you ran it from.
+
+> **Troubleshooting:** If you see `No such file or directory`, you're running the command from the wrong folder. Use `cd` to get into the project directory first. If it prints `HTTP 403`, wait a few minutes and run it again.
+
+### 3. Open the site and load it
+
+Go to the [live site](https://shiiiivanshsingh.github.io/Dream-Legaue-Analyzer/), press **Load my matches**, and pick `dll_matches.json`.
+
+Example Output:
+
+<div align="center">
+
+<!-- add a screenshot of the site here -->
+
+</div>
+
+## What's inside
+
+- **Overview:** your record, biggest weaknesses and strengths, win rate by possession, goal timing, finishing, sessions and divisions.
+- **Recent form:** pick the last 10, 20, 30 or 50 games (or the last day or session) and see what changed compared with everything before it.
+- **Match log:** your last 60 games, tap one to see the goals by minute.
+- **How it works:** where to get your file, how to read the results, and the helper script.
+- **Count forfeits:** a button in the header. It's off by default so the numbers only cover games that were really played.
+
+## Caveats
+
+- This relies on the tracker's unofficial API, which isn't documented and could change without notice.
+- The tracker only keeps about a year of matches, so older games won't show up even though your total played number is higher.
+- A "forfeit" here means a game where the goals don't add up to the final score (usually an awarded win or an early finish). It's a good guess, not a perfect one.
+- The scraper has to run on your own computer because the tracker's API only accepts requests from its own website.
+- Patterns are clues, not proof. More possession and more wins go together, but one doesn't necessarily cause the other.
+
+> MIT License was used in this project.
+
+> made by shivansh, dec 8
