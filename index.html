@@ -32,15 +32,32 @@ details{border-bottom:1px solid #d5dce6;padding:9px 0}summary{cursor:pointer}.ev
 ul,ol{margin:6px 0;padding-left:20px}li{margin:6px 0}svg{width:100%;height:auto;display:block}
 #tid{font:inherit;color:var(--tx);background:var(--bg);border:0;border-radius:12px;box-shadow:var(--inset);padding:9px 14px;outline:0;width:190px}
 pre{overflow:auto;max-height:340px;font:12px/1.55 'JetBrains Mono',monospace;box-shadow:var(--inset);border-radius:14px;padding:16px;margin:0}
+.brand{display:flex;gap:14px;align-items:center}.logo{width:38px;height:38px;border-radius:50%;box-shadow:var(--inset);position:relative;flex:none}.logo::after{content:"";position:absolute;inset:9px;border-radius:50%;background:linear-gradient(145deg,#5B8AF8,#3A6CE8)}
+header h1{font-size:20px}header .mu{font-size:13px}
+.eyebrow{font:500 10.5px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--ac);margin-bottom:12px}
+.hero{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;padding:24px 0 38px;animation:fadeUp .6s both}
+.big{font:600 42px/1.1 Sora,sans-serif;letter-spacing:-.025em;margin:0 0 16px}.lead{font-size:16px;color:var(--mu);max-width:520px;margin:0 0 22px}
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:18px;animation:fadeUp .6s .1s both}.steps .cd{margin:0}
+.num{font:500 11px 'JetBrains Mono',monospace;color:var(--ac);display:block;margin-bottom:8px}.feats{animation:fadeUp .6s .2s both}.feats b{display:block;margin-bottom:4px}
+.foot{font-size:13px;margin-top:32px;text-align:center}
+@media(max-width:760px){.big{font-size:32px}}
+.ch.W,.ch.L,.ch.D{color:#fff}
+.sp{position:relative;touch-action:pan-y;cursor:crosshair;margin-top:30px}
+.vl{display:none;position:absolute;top:0;bottom:0;width:1px;background:var(--mu);opacity:.45;pointer-events:none}
+.dot{display:none;position:absolute;width:15px;height:15px;border-radius:50%;background:var(--ac);border:3px solid var(--bg);box-shadow:var(--raised);transform:translate(-50%,-50%);pointer-events:none}
+.tip{display:none;position:absolute;top:-8px;transform:translate(-50%,-100%);background:var(--bg);box-shadow:var(--raised);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.5;white-space:nowrap;pointer-events:none;z-index:5}
 </style></head><body>
-<div class="hd"><div><h1>Dream League Analyzer</h1><div class="mu" id="rng">Your Dream League stats, made simple</div></div>
-<div class="row" style="margin:0"><button class="btn" id="fg" hidden title="Include games that were forfeited or ended early without full goal details" onclick="FG=!FG;render()">Count forfeits</button><button class="btn fill" onclick="$('#f').click()">Load my matches</button><input id="f" type="file" accept=".json" hidden></div></div>
-<div class="grp" id="tabs"></div><div id="out"></div>
+<header class="hd"><div class="brand"><span class="logo"></span><div><h1>Dream League Analyzer</h1><div class="mu" id="rng">Match stats for Dream League Soccer</div></div></div>
+<div class="row" style="margin:0"><button class="btn sm" id="fg" hidden title="Include games that were forfeited or ended early without full goal details" onclick="FG=!FG;render()">Count forfeits</button><button class="btn fill sm" onclick="$('#f').click()">Load my matches</button><input id="f" type="file" accept=".json" hidden></div></header>
+<nav class="grp" id="tabs"></nav><main id="out"></main>
+<footer class="mu foot">Fan-made and not affiliated with First Touch Games. Made by Shivansh.</footer>
 <script type="text/plain" id="py">
 import requests, json, csv, time
 
 URL = "https://st.cf.api.ftpub.net/StatsTracker_Frontline"
-TID = "m4521h31"
+TID = "YOUR_TRACKER_ID"
+if TID == "YOUR_TRACKER_ID":
+    raise SystemExit("Open this file and replace YOUR_TRACKER_ID with your own tracker ID first.")
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
     "Accept": "application/json, text/plain, */*",
@@ -126,7 +143,7 @@ print("saved", len(matches), "matches")
 </script>
 <script>
 const $=s=>document.querySelector(s),pc=v=>Math.round(v*100)+'%',f1=v=>v.toFixed(1),fr=c=>`${c.w}W ${c.d}D ${c.l}L`;
-let M=[],tab='ov',win='20',FG=false;
+let M=[],tab='home',win='20',FG=false;
 const sum=(a,k)=>a.reduce((s,r)=>s+r[k],0),av=(a,k)=>a.length?sum(a,k)/a.length:0,dv=(x,y)=>y?x/y:0;
 function rec(a){let w=0,d=0,gf=0,ga=0;a.forEach(r=>{if(r.res=='W')w++;else if(r.res=='D')d++;gf+=r.us;ga+=r.them});const n=a.length;return{n,w,d,l:n-w-d,wr:n?w/n:0,gf,ga}}
 function norm(x){const hom=!!x.Hom,us=hom?x.HSc:x.ASc,them=hom?x.ASc:x.HSc,tot=x.UserPossession+x.OpponentPossession,c=s=>(s||'').replace(/\u00a0/g,' ');
@@ -163,20 +180,29 @@ return t.map(x=>bar(x[0]+' min',x[1]/m,x[1]+' for','var(--g)')+bar('',x[2]/m,x[2
 function players(a){const cnt=f=>{const m={};a.forEach(r=>r.ug.forEach(g=>{const k=f(g);if(k)m[k]=(m[k]||0)+1}));return Object.entries(m).sort((x,y)=>y[1]-x[1])},mo={};a.forEach(r=>{if(r.motm)mo[r.motm]=(mo[r.motm]||0)+1});
 const t=(e,k)=>e.slice(0,k).map(x=>`${x[0]} ${x[1]}`).join(', ')||'none';
 return `<p><b>Goals:</b> ${t(cnt(g=>g.n),5)}</p><p><b>Assists:</b> ${t(cnt(g=>g.a),5)}</p><p><b>Best pairs:</b> ${t(cnt(g=>g.a&&g.a+' to '+g.n),4)}</p><p><b>Man of the match:</b> ${t(Object.entries(mo).sort((x,y)=>y[1]-x[1]),4)}</p>`}
-function spark(D,k){const a=D.slice(-100),W=600,H=110,p=a.map((_,i)=>{const s=a.slice(Math.max(0,i-9),i+1);return s.filter(r=>r.res=='W').length/s.length}),x=i=>i*W/Math.max(1,p.length-1),y=v=>H-6-v*(H-12),st=Math.max(0,a.length-k);
-return `<svg viewBox="0 0 ${W} ${H}"><rect x="${x(st)}" y="0" width="${W-x(st)}" height="${H}" fill="var(--ac)" opacity=".12"/><line x1="0" x2="${W}" y1="${y(.5)}" y2="${y(.5)}" stroke="var(--mu)" stroke-dasharray="4"/><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${p.map((v,i)=>x(i)+','+y(v)).join(' ')}"/></svg><small class="mu">Your win rate across each stretch of 10 games, over your last ${a.length}. The shaded part is the window you picked. The dashed line is 50%.</small>`}
+let SPD=[];
+function spark(D,k){const a=D.slice(-100),W=600,H=110,st=Math.max(0,a.length-k),x=i=>i*W/Math.max(1,a.length-1),y=v=>H-8-v*(H-16);
+SPD=a.map((r,i)=>{const s=a.slice(Math.max(0,i-9),i+1),c=rec(s);return{r,c,wr:c.wr,n:s.length,x:x(i)/W,y:y(c.wr)/H,rc:i>=st}});
+return `<div class="sp" onpointermove="spm(event)" onpointerdown="spm(event)" onpointerleave="if(event.pointerType=='mouse')spx()"><svg viewBox="0 0 ${W} ${H}"><rect x="${x(st)}" y="0" width="${W-x(st)}" height="${H}" fill="var(--ac)" opacity=".12"/><line x1="0" x2="${W}" y1="${y(.5)}" y2="${y(.5)}" stroke="var(--mu)" stroke-dasharray="4" vector-effect="non-scaling-stroke"/><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${SPD.map((p,i)=>x(i)+','+y(p.wr)).join(' ')}"/></svg><i class="vl" id="spl"></i><i class="dot" id="spd"></i><div class="tip" id="spt"></div></div><small class="mu">Hover or drag across the line to see each game. It shows your win rate across each stretch of 10 games, over your last ${a.length}. The shaded part is the window you picked. The dashed line is 50%.</small>`}
+function spm(e){if(!SPD.length)return;const b=e.currentTarget.getBoundingClientRect(),f=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width)),p=SPD[Math.round(f*(SPD.length-1))],r=p.r,px=p.x*100;
+$('#spl').style.cssText=`display:block;left:${px}%`;$('#spd').style.cssText=`display:block;left:${px}%;top:${p.y*100}%`;
+const t=$('#spt');t.style.cssText=`display:block;left:${Math.min(84,Math.max(16,px))}%`;
+t.innerHTML=`<b>${pc(p.wr)}</b> win rate over ${p.n} games<br><span class="mu">${new Date(r.t).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}</span><br><b class="${r.res}">${r.res}</b> ${r.us}-${r.them} vs ${r.opp}<br><span class="mu">${fr(p.c)} in this stretch${p.rc?' (recent window)':''}</span>`}
+function spx(){['spl','spd','spt'].forEach(i=>{const e=$('#'+i);if(e)e.style.display='none'})}
 const ev=r=>{if(!r.ok)return '<span class="mu">No goal details for this game (probably a forfeit or early finish).</span>';const e=[...r.ug.map(g=>({t:g.t,c:'g2',s:`+ ${g.n}${g.a?' (assist '+g.a+')':''}`})),...r.og.map(g=>({t:g.t,c:'r2',s:'- '+g.n}))].sort((a,b)=>a.t-b.t);return e.map(x=>`<div class="${x.c}">${x.t}' ${x.s}</div>`).join('')+(r.motm?`<div class="mu">Man of the match: ${r.motm}</div>`:'')};
 function recent(D){const l=D[D.length-1];return win=='day'?D.filter(r=>new Date(r.t).toDateString()==new Date(l.t).toDateString()):win=='ses'?D.filter(r=>r.sid==l.sid):D.slice(-win)}
-const PY=()=>$('#py').textContent.replace(/m4521h31/,(($('#tid')||{value:''}).value||'').trim()||'m4521h31');
+const PY=()=>{const v=(($('#tid')||{value:''}).value||'').trim().replace(/[^\w-]/g,'');return $('#py').textContent.replace('TID = "YOUR_TRACKER_ID"',v?'TID = "'+v+'"':'TID = "YOUR_TRACKER_ID"')};
 function dlpy(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([PY()],{type:'text/plain'}));a.download='dll_scarper.py';a.click()}
 function cppy(b){navigator.clipboard.writeText(PY()).then(()=>{b.textContent='Copied'})}
-function getdata(){return cd('What this does',`<p>It looks through your Dream League matches and shows where you win, where you struggle, and how your latest games compare with your usual form.</p><p class="mu">Your file is only read on your own device. Nothing is uploaded.</p>`)+cd('Getting your match file',`<ol><li>Install Python if you do not have it, then run <code>pip install requests</code> once.</li><li>Enter your tracker ID below and download the helper script.</li><li>Run it with <code>python3 dll_scarper.py</code>. It saves a file called <b>dll_matches.json</b>.</li><li>Press <b>Load my matches</b> at the top and choose that file.</li></ol><p>Tracker ID <input id="tid" value="m4521h31"></p><div class="row"><button class="btn fill" onclick="dlpy()">Download helper script</button><button class="btn" onclick="cppy(this)">Copy script</button></div><p class="mu">The tracker only keeps about a year of matches, so older games will not appear.</p>`)+cd('How to read it',`<ul><li><b>Weaknesses and strengths</b> compare your win rate in a situation (say, when the opponent has most of the ball) with your normal win rate. Situations with only a few games are left out.</li><li><b>Forfeits</b> are games that ended early or were awarded, where the goals do not add up to the final score. They are hidden by default because they were not really played. Press <b>Count forfeits</b> to include them.</li><li><b>Recent form</b> compares your latest games with everything before them, so you can see what has changed.</li><li>Patterns are clues, not proof. More possession and more wins usually go together, but one does not necessarily cause the other.</li></ul>`)+cd('The helper script',`<details><summary>Show the script</summary><pre>${PY().replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre></details>`)}
+function getdata(){return cd('What this does',`<p>It looks through your Dream League matches and shows where you win, where you struggle, and how your latest games compare with your usual form.</p><p class="mu">Your file is only read on your own device. Nothing is uploaded.</p>`)+cd('Getting your match file',`<ol><li>Install Python if you do not have it, then run <code>pip install requests</code> once.</li><li>Enter your tracker ID below and download the helper script.</li><li>Run it with <code>python3 dll_scarper.py</code>. It saves a file called <b>dll_matches.json</b>.</li><li>Press <b>Load my matches</b> at the top and choose that file.</li></ol><p>Your tracker ID <input id="tid" placeholder="paste it here"> <span class="mu">(the code after <code>?id=</code> in your tracker link)</span></p><div class="row"><button class="btn fill" onclick="dlpy()">Download helper script</button><button class="btn" onclick="cppy(this)">Copy script</button></div><p class="mu">The tracker only keeps about a year of matches, so older games will not appear.</p>`)+cd('How to read it',`<ul><li><b>Weaknesses and strengths</b> compare your win rate in a situation (say, when the opponent has most of the ball) with your normal win rate. Situations with only a few games are left out.</li><li><b>Forfeits</b> are games that ended early or were awarded, where the goals do not add up to the final score. They are hidden by default because they were not really played. Press <b>Count forfeits</b> to include them.</li><li><b>Recent form</b> compares your latest games with everything before them, so you can see what has changed.</li><li>Patterns are clues, not proof. More possession and more wins usually go together, but one does not necessarily cause the other.</li></ul>`)+cd('The helper script',`<details><summary>Show the script</summary><pre>${PY().replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre></details>`)}
 function stag(){document.querySelectorAll('#out .cd,#out .k').forEach((e,i)=>e.style.animationDelay=Math.min(i,9)*100+'ms')}
-const LAND=cd('Welcome',`<p>Load your match file to see where you win, where you lose, and how your recent games compare.</p><div class="row"><button class="btn fill lg" onclick="$('#f').click()">Load my matches</button><button class="btn ghost" onclick="tab='dl';render()">Where do I get the file?</button></div><p class="mu">Everything stays on your device.</p>`);
+const LAND=`<section class="hero"><div><div class="eyebrow">Dream League Soccer stats</div><div class="big">See exactly why you win, and why you lose.</div><p class="lead">Load your match history and get a straight answer: which situations cost you games, how possession really affects your results, and whether your recent form is better or worse than usual.</p><div class="row"><button class="btn fill lg" onclick="$('#f').click()">Load my matches</button></div><button class="btn ghost sm" onclick="tab='dl';render()">Where do I get my file?</button></div></section>
+<div class="steps"><div class="cd"><span class="num">STEP 01</span><b>Get your file</b><p class="mu">A small helper script downloads your match history from the tracker.</p></div><div class="cd"><span class="num">STEP 02</span><b>Load it here</b><p class="mu">Pick the file. It is read on your device and never uploaded.</p></div><div class="cd"><span class="num">STEP 03</span><b>Read your results</b><p class="mu">See your weak spots, your strengths and how your form is moving.</p></div></div>
+<div class="g feats"><div class="cd"><b>Weaknesses finder</b><span class="mu">Spots the situations where you lose more than usual and suggests what to try.</span></div><div class="cd"><b>Possession and results</b><span class="mu">Shows how your win rate changes with how much of the ball you have.</span></div><div class="cd"><b>Recent form</b><span class="mu">Compares your last 10, 20 or 50 games with everything before them.</span></div><div class="cd"><b>Match log</b><span class="mu">Browse every game with goals, minutes and man of the match.</span></div></div>`;
 function render(){render0();stag()}
 function render0(){
-$('#fg').hidden=!M.length;$('#fg').className='btn sm'+(FG?' active':'');$('#tabs').innerHTML=[['ov','Overview'],['rc','Recent form'],['mt','Match log'],['dl','How it works']].map(([k,l])=>`<button class="btn sm${tab==k?' active':''}" onclick="tab='${k}';render()">${l}</button>`).join('');
-if(tab=='dl'){$('#out').innerHTML=getdata();return}const D=FG?M:M.filter(r=>r.ok),out=$('#out');if(!D.length){out.innerHTML=M.length?cd('Nothing to show','<p>Every match in your file counts as a forfeit, so nothing is showing. Press Count forfeits to include them.</p>'):LAND;return}
+$('#fg').hidden=!M.length;$('#fg').className='btn sm'+(FG?' active':'');$('#tabs').innerHTML=[['home','Home'],['ov','Overview'],['rc','Recent form'],['mt','Match log'],['dl','How it works']].map(([k,l])=>`<button class="btn sm${tab==k?' active':''}" onclick="tab='${k}';render()">${l}</button>`).join('');
+if(tab=='home'){$('#out').innerHTML=LAND;return}if(tab=='dl'){$('#out').innerHTML=getdata();return}const D=FG?M:M.filter(r=>r.ok),out=$('#out');if(!D.length){out.innerHTML=M.length?cd('Nothing to show','<p>Every match in your file counts as a forfeit, so nothing is showing. Press Count forfeits to include them.</p>'):LAND;return}
 const o=rec(D);$('#rng').textContent=`${new Date(M[0].t).toLocaleDateString()} to ${new Date(M[M.length-1].t).toLocaleDateString()}, ${D.length} matches${FG?'':' (hiding '+(M.length-D.length)+' forfeits)'}`;
 if(tab=='ov'){const P=[['Under 40%',0,.4],['40-45%',.4,.45],['45-50%',.45,.5],['50-55%',.5,.55],['55-60%',.55,.6],['60%+',.6,2]],n=D.length,sh=sum(D,'sh');
 out.innerHTML=`<div class="k">${kp('Matches',n)}${kp('Record',fr(o))}${kp('Win rate',pc(o.wr))}${kp('Goals for / against',o.gf+' / '+o.ga)}${kp('Avg possession',pc(av(D,'poss')))}</div>
@@ -199,8 +225,8 @@ ${cd('What the recent games say',`<ul>${tk.map(t=>`<li>${t}</li>`).join('')}</ul
 ${cd('Recent vs before',`<div class="sc"><table><tr><th>Metric</th><th>Recent</th><th>Before</th><th>Change</th></tr>${ch.map(row).join('')}</table></div>`)}
 <div class="g">${ins(R,5)}</div><div class="g" style="margin-top:14px">${cd('Goal timing, recent',timing(R))}${cd('Players, recent',players(R))}</div>`}
 else out.innerHTML=cd('Last 60 matches (tap one for goals)',D.slice(-60).reverse().map(r=>`<details><summary><b class="${r.res}">${r.res}</b> ${r.us}-${r.them} vs ${r.opp} <span class="mu">${new Date(r.t).toLocaleString([],{dateStyle:'short',timeStyle:'short'})} | possession ${pc(r.poss)} | on target ${r.sot}/${r.sh} | opponent ${r.osot}/${r.osh}</span></summary><div class="ev">${ev(r)}</div></details>`).join(''))}
-function load(txt){let j=JSON.parse(txt);if(!Array.isArray(j))j=(j.Matches&&j.Matches.results)||[];M=j.map(norm).sort((a,b)=>a.t-b.t);sess();render();try{localStorage.setItem('dll',txt)}catch(e){}}
+function load(txt){let j=JSON.parse(txt);if(!Array.isArray(j))j=(j.Matches&&j.Matches.results)||[];M=j.map(norm).sort((a,b)=>a.t-b.t);sess();if(tab=='home')tab='ov';render();try{localStorage.setItem('dll',txt)}catch(e){}}
 $('#f').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{try{load(t)}catch(x){$('#out').innerHTML='<div class="cd">That does not look like a match file. Use the dll_matches.json from the helper script.</div>'}})};
 try{const s=localStorage.getItem('dll');if(s)load(s)}catch(e){}
-if(!M.length)$('#out').innerHTML=LAND;
+render();
 </script></body></html>
